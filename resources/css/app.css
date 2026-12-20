@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@source "../views/**/*.blade.php";
+@source "../js/**/*.js";
+
+@theme {
+    --color-forest: #315C46;
+    --color-charcoal: #252A26;
+}
