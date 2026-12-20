@@ -9,4 +9,4 @@ Website pelaporan dan penyelamatan hewan terlantar.
 
 ## Design UI/UX
 Figma:
-[https://www.figma.com/design/LINK-FILE-KAMU](https://www.figma.com/design/iD8rY6TqvYNJDn8Akng4mz/PetRescue-UI-UX?node-id=1-4&p=f&t=oTuhXz20ARrIj3Zv-0)
+[https://www.figma.com/design/UI PetRescue](https://www.figma.com/design/iD8rY6TqvYNJDn8Akng4mz/PetRescue-UI-UX?node-id=1-4&p=f&t=oTuhXz20ARrIj3Zv-0)
