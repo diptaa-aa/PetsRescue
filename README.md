@@ -1,3 +1,4 @@
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
@@ -56,3 +57,17 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+=======
+PetRescue
+Sistem pelaporan dan penyelamatan hewan terlantar berbasis website dan dapat di kembangkan ke Apps
+
+## Developer
+- UI/Frontend dan Database                : Dipta
+- Backend 1 (Akun, Admin, dan Audit)      : Tia
+- Backend 2 (Laporan dan Bot Verifikasi)  : Wahyu
+- Backend 3 (Relawan, Shelter, Peta, dan Notifikasi)  : Pandu
+
+## Design UI/UX
+Figma:
+[https://www.figma.com/design/UI PetRescue](https://www.figma.com/design/iD8rY6TqvYNJDn8Akng4mz/PetRescue-UI-UX?node-id=1-4&p=f&t=oTuhXz20ARrIj3Zv-0)
+>>>>>>> 758931f73af969efcf82016ce36f15d3e6427e9a
