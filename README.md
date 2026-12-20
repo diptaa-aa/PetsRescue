@@ -1,5 +1,5 @@
 PetRescue
-Website pelaporan dan penyelamatan hewan terlantar.
+Sistem pelaporan dan penyelamatan hewan terlantar berbasis website dan dapat di kembangkan ke Apps
 
 ## Developer
 - UI/Frontend dan Database                : Dipta
