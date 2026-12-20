@@ -5,7 +5,7 @@ Sistem pelaporan dan penyelamatan hewan terlantar berbasis website dan dapat di 
 - UI/Frontend dan Database                : Dipta
 - Backend 1 (Akun, Admin, dan Audit)      : Tia
 - Backend 2 (Laporan dan Bot Verifikasi)  : Wahyu
-- Backend 2 (Laporan dan Bot Verifikasi)  : Pandu
+- Backend 3 (Relawan, Shelter, Peta, dan Notifikasi)  : Pandu
 
 ## Design UI/UX
 Figma:
