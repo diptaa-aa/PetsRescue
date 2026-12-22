@@ -69,5 +69,5 @@ Sistem pelaporan dan penyelamatan hewan terlantar berbasis website dan dapat di 
 
 ## Design UI/UX
 Figma:
-[https://www.figma.com/design/UI PetRescue](https://www.figma.com/design/iD8rY6TqvYNJDn8Akng4mz/PetRescue-UI-UX?node-id=1-4&p=f&t=oTuhXz20ARrIj3Zv-0)
+[https://www.figma.com/design/UI PetRescue](https://www.figma.com/design/c9lcfgVUvQF6WC3k4NPE47/PETS-RESCUE-UI?node-id=0-1&p=f&t=QxI6y0U9fi1KmYVf-0)
 >>>>>>> 758931f73af969efcf82016ce36f15d3e6427e9a
