@@ -11,3 +11,5 @@ Route::get('/', function () {
 Route::get('/beranda', function () {
     return view('home.index');
 })->name('home');
+
+Route::get('/relawan/antrean', [\App\Http\Controllers\RelawanController::class, 'antrean']);
