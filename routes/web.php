@@ -34,3 +34,23 @@ Route::middleware('auth')->group(function () {
     Route::get('/profil', [\App\Http\Controllers\ProfileController::class, 'show'])->name('profile.show');
     Route::put('/profil', [\App\Http\Controllers\ProfileController::class, 'update'])->name('profile.update');
 });
+
+// Verifikasi KTP/NIM: user kirim foto
+Route::post('/verifikasi', [\App\Http\Controllers\VerifikasiController::class, 'kirim'])
+    ->middleware(['auth', 'throttle:5,1'])
+    ->name('verifikasi.kirim');
+
+// Verifikasi KTP/NIM: khusus admin
+Route::middleware(['auth', 'role:admin'])->prefix('admin/verifikasi')->name('admin.verifikasi.')->group(function () {
+    // Daftar pengajuan yang menunggu
+    Route::get('/', [\App\Http\Controllers\VerifikasiController::class, 'daftar'])->name('daftar');
+
+    // Lihat foto KTP/NIM
+    Route::get('/{verifikasi}/foto', [\App\Http\Controllers\VerifikasiController::class, 'foto'])->name('foto');
+
+    // Setujui pengajuan
+    Route::post('/{verifikasi}/setujui', [\App\Http\Controllers\VerifikasiController::class, 'setujui'])->name('setujui');
+
+    // Tolak pengajuan
+    Route::post('/{verifikasi}/tolak', [\App\Http\Controllers\VerifikasiController::class, 'tolak'])->name('tolak');
+});

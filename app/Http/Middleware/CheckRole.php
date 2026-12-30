@@ -13,7 +13,7 @@ class CheckRole
      *
      * @param  Closure(Request): (Response)  $next
      */
-    public function handle(Request $request, Closure $next): Response
+    public function handle(Request $request, Closure $next, string ...$roles): Response
     {
         $user = $request->user();
         abort_unless($user && $user->status === 'aktif' && in_array($user->role, $roles), 403);
