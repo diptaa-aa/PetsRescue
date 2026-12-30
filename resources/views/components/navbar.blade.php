@@ -42,6 +42,13 @@
                 Cara Kerja
             </a>
 
+            {{-- Hanya terlihat oleh admin --}}
+            @can('admin')
+                <a href="{{ route('antrean.index') }}" class="font-bold text-[#315C46]">
+                    Antrean Admin
+                </a>
+            @endcan
+
         </div>
 
         {{-- BAGIAN AKUN --}}
@@ -114,6 +121,12 @@
 
                         {{-- MENU AKUN --}}
                         <div class="p-2">
+
+                            @can('admin')
+                                <a href="{{ route('antrean.index') }}" class="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-[#315C46] transition hover:bg-[#E8F2EA]">
+                                    Antrean Admin
+                                </a>
+                            @endcan
 
                             {{-- PROFIL SAYA --}}
                             <a

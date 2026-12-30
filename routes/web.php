@@ -157,3 +157,16 @@ Route::middleware('auth')->group(function () {
         ->name('profile.update');
 
 });
+
+
+// ==========================================
+// ANTREAN VERIFIKASI ADMIN
+// ==========================================
+
+Route::middleware('auth')->group(function () {
+    Route::get('/admin/antrean', [\App\Http\Controllers\AntreanLaporanController::class, 'index'])
+        ->name('antrean.index');
+
+    Route::patch('/admin/antrean/{report}', [\App\Http\Controllers\AntreanLaporanController::class, 'putuskan'])
+        ->name('antrean.putuskan');
+});

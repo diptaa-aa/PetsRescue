@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Report;
 use App\Models\ReportPhoto;
+use App\Services\BotVerifikasi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -96,7 +97,7 @@ class ReportController extends Controller
     /**
      * Menyimpan laporan hewan baru.
      */
-    public function store(Request $request)
+    public function store(Request $request, BotVerifikasi $bot)
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
@@ -124,6 +125,13 @@ class ReportController extends Controller
             'photos.*.image' => 'File yang diunggah harus berupa gambar.',
             'photos.*.max' => 'Ukuran setiap foto maksimal 2 MB.',
         ]);
+
+        // Bot: batasi laporan dari akun baru
+        if ($bot->kenaBatasHarian($request->user())) {
+            return back()->withInput()->withErrors([
+                'photos' => 'Akun baru dibatasi '.config('bot.batas_harian_akun_baru').' laporan per 24 jam.',
+            ]);
+        }
 
         // Simpan data laporan
         $report = Report::create([
@@ -155,6 +163,10 @@ class ReportController extends Controller
                 ]);
             }
         }
+
+        // Bot: beri skor setelah laporan dan foto tersimpan
+        $report->forceFill(['device_id' => $bot->idPerangkat($request->cookie('device_id'))])->save();
+        $bot->periksa($report);
 
         return redirect()
             ->route('reports.create')
