@@ -24,6 +24,7 @@ class AuthController extends Controller
 
         $user = new User();
         $user->forceFill($data)->save(); // password otomatis di-hash
+        $user->refresh();
 
         AuditLog::record($user->id, 'register');
         Auth::login($user);

@@ -54,3 +54,17 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin/verifikasi')->name('adm
     // Tolak pengajuan
     Route::post('/{verifikasi}/tolak', [\App\Http\Controllers\VerifikasiController::class, 'tolak'])->name('tolak');
 });
+
+// Kelola user: khusus admin
+Route::middleware(['auth', 'role:admin'])->prefix('admin/users')->name('admin.users.')->group(function () {
+    // Daftar semua user
+    Route::get('/', [\App\Http\Controllers\KelolaUserController::class, 'daftar'])->name('daftar');
+    // Beri peringatan
+    Route::post('/{user}/peringatkan', [\App\Http\Controllers\KelolaUserController::class, 'peringatkan'])->name('peringatkan');
+    // Bekukan akun
+    Route::post('/{user}/bekukan', [\App\Http\Controllers\KelolaUserController::class, 'bekukan'])->name('bekukan');
+    // Aktifkan lagi akun beku
+    Route::post('/{user}/aktifkan', [\App\Http\Controllers\KelolaUserController::class, 'aktifkan'])->name('aktifkan');
+    // Blacklist akun, nomor HP, dan perangkat
+    Route::post('/{user}/blacklist', [\App\Http\Controllers\KelolaUserController::class, 'blacklist'])->name('blacklist');
+});
