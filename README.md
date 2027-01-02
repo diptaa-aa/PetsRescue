@@ -8,58 +8,214 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
-## About Laravel
+# PetRescue — Animal Rescue Platform
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**PetRescue** adalah platform berbasis web yang dikembangkan untuk mendukung proses pelaporan dan penyebaran informasi mengenai hewan yang membutuhkan pertolongan.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Platform ini bertujuan mempermudah pengguna dalam melaporkan kejadian terkait hewan, menemukan informasi laporan, serta meningkatkan kepedulian masyarakat terhadap kesejahteraan hewan.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## ✨ Fitur Utama
 
-## Learning Laravel
+### 1. User Authentication
+- Registrasi akun pengguna.
+- Login dan logout.
+- Verifikasi akun menggunakan OTP melalui email.
+- Pengelolaan profil pengguna.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 2. Animal Reporting
+- Membuat laporan hewan yang membutuhkan pertolongan.
+- Mengunggah foto hewan.
+- Menyimpan informasi dan deskripsi laporan.
+- Mengelola informasi laporan hewan.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 3. Map & Report Information
+- Menampilkan lokasi laporan hewan melalui peta.
+- Menampilkan daftar laporan hewan.
+- Menampilkan informasi laporan yang telah terverifikasi.
+- Mempermudah pengguna menemukan informasi lokasi kejadian.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### 4. User Profile
+- Menampilkan informasi pengguna.
+- Mengelola informasi profil.
+- Mengakses informasi aktivitas pelaporan.
 
-## Agentic Development
+### 5. How It Works
+- Menyediakan informasi mengenai cara kerja platform.
+- Memberikan panduan kepada pengguna dalam menggunakan layanan PetRescue.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## 🛠️ Teknologi yang Digunakan
 
-```bash
-composer require laravel/boost --dev
+**Frontend:**
+- HTML5
+- CSS3
+- Tailwind CSS
+- JavaScript
+- Laravel Blade
 
-php artisan boost:install
+**Backend:**
+- PHP
+- Laravel
+
+**Database:**
+- MySQL
+
+**Development Tools:**
+- Visual Studio Code
+- Git & GitHub
+- Composer
+- Node.js & NPM
+
+## 📂 Struktur Proyek
+
+```text
+PetRescue/
+│
+├── app/
+│   ├── Http/
+│   │   └── Controllers/
+│   └── Models/
+│
+├── database/
+│   └── migrations/
+│
+├── public/
+│   └── assets/
+│
+├── resources/
+│   ├── css/
+│   ├── js/
+│   └── views/
+│       ├── components/
+│       ├── landing/
+│       ├── home/
+│       ├── auth/
+│       ├── profile/
+│       ├── report/
+│       └── how-it-works/
+│
+├── routes/
+│   └── web.php
+│
+├── storage/
+│
+├── .env.example
+├── composer.json
+├── package.json
+└── README.md
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+*Struktur di atas merupakan gambaran direktori utama Laravel dan dapat berkembang sesuai implementasi proyek.*
 
-## Contributing
+## 🚀 Cara Menjalankan
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 1. Clone Repository
 
-## Code of Conduct
+```bash
+git clone https://github.com/USERNAME/PetsRescue.git
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 2. Masuk ke Direktori Proyek
 
-## Security Vulnerabilities
+```bash
+cd PetsRescue
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 3. Instal Dependensi Laravel
 
-## License
+```bash
+composer install
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-=======
-PetRescue
-Sistem pelaporan dan penyelamatan hewan terlantar berbasis website dan dapat di kembangkan ke Apps
+### 4. Instal Dependensi Frontend
+
+```bash
+npm install
+```
+
+### 5. Konfigurasi Environment
+
+Salin file environment:
+
+```bash
+copy .env.example .env
+```
+
+Kemudian sesuaikan konfigurasi database pada file `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=petsrescue
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### 6. Generate Application Key
+
+```bash
+php artisan key:generate
+```
+
+### 7. Migrasi Database
+
+```bash
+php artisan migrate
+```
+
+### 8. Jalankan Aplikasi
+
+Jalankan server Laravel:
+
+```bash
+php artisan serve
+```
+
+Jalankan Vite pada terminal terpisah:
+
+```bash
+npm run dev
+```
+
+Buka aplikasi melalui browser:
+
+```text
+http://127.0.0.1:8000
+```
+
+## 🎨 UI/UX Design
+
+PetRescue dikembangkan dengan memperhatikan kemudahan penggunaan dan pengalaman pengguna.
+
+Beberapa prinsip desain yang diterapkan:
+
+- Antarmuka modern dan responsif.
+- Navigasi yang sederhana dan mudah dipahami.
+- Penggunaan warna yang konsisten.
+- Layout yang nyaman digunakan pada desktop maupun perangkat mobile.
+- Komponen antarmuka yang dapat digunakan kembali.
+
+## 🎯 Tujuan Pengembangan
+
+PetRescue dikembangkan sebagai proyek pembelajaran dan penerapan pengembangan aplikasi web menggunakan Laravel.
+
+Melalui proyek ini, pengembangan difokuskan pada penerapan:
+
+- Frontend development menggunakan Laravel Blade dan Tailwind CSS.
+- Backend application menggunakan Laravel.
+- Database management menggunakan MySQL.
+- Authentication dan email verification.
+- Pengelolaan data laporan dan relasi database.
+- Integrasi informasi lokasi melalui peta.
+- Kolaborasi pengembangan menggunakan Git dan GitHub.
+
+## 👨‍💻 Developer
+
+**Pradipta**
+
+Informatics Engineering Student | Aspiring Web Developer
+
+GitHub: https://github.com/diptaa-aa
 
 ## Developer
 - UI/Frontend dan Database                : Dipta
